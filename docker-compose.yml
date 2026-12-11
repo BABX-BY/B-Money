@@ -1,0 +1,13 @@
+services:
+  b-money-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: b-money-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      # Replace with the reachable URL of your backend API before deployment.
+      BACKEND_API_URL: ${BACKEND_API_URL:-http://host.docker.internal:4000}
